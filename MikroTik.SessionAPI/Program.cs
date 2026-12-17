@@ -1,0 +1,12 @@
+using MikroTik.SessionAPI.Services;
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+builder.Services.AddSingleton<SessionEventStore>();
+builder.Services.AddSingleton<SessionFileLog>();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+var app = builder.Build();
+app.UseSwagger();
+app.UseSwaggerUI(options => options.SwaggerEndpoint("./v1/swagger.json", "MikroTik Session API v1"));
+app.MapControllers();
+app.Run();

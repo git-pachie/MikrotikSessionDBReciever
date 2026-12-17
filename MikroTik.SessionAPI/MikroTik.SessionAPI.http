@@ -1,0 +1,10 @@
+@host = http://localhost:5080
+POST {{host}}/api/pppoe/session
+Content-Type: application/json
+
+{"source":"MikroTik-Core01","sessionId":"81A00001","pppoeUser":"client001","ipAddress":"172.23.33.10","macAddress":"AA:BB:CC:DD:EE:FF","status":"UP"}
+###
+POST {{host}}/api/pppoe/session
+Content-Type: application/json
+
+{"source":"MikroTik-Core01","sessionId":"81A00001","pppoeUser":"client001","ipAddress":"172.23.33.10","macAddress":"AA:BB:CC:DD:EE:FF","status":"DOWN"}
